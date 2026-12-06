@@ -30,7 +30,16 @@ type View = "home" | "course" | "library" | "study" | "specialists" | "goals" | 
 type Saved = { topic: string; outline: CourseOutline; at: string };
 
 const LIBRARY = "onlybrains.white.library";
-const SUBJECTS = ["Negotiation", "Python", "Mitochondria", "Go to market", "Calculus"];
+const SUBJECTS = ["Deep learning", "Negotiation", "Mitochondria", "Memory", "Calculus", "Python"];
+
+const CATALOG = [
+  { topic: "Deep learning", line: "What a weight actually does, before the vocabulary." },
+  { topic: "Negotiation", line: "The distinction that changes the next offer." },
+  { topic: "Mitochondria", line: "Energy, recovery, and what the cell would refuse." },
+  { topic: "How memory works", line: "Why answering first beats rereading." },
+  { topic: "Spaced practice", line: "When to come back, so it stays." },
+  { topic: "Python", line: "A working course, even when the graph has no exact match." },
+];
 
 function readLibrary(): Saved[] {
   try {
@@ -154,7 +163,7 @@ export function App() {
             Certificate
           </button>
         </nav>
-        <p className="side-note">Type a subject. Get a short course. Sources stay attached to the lesson.</p>
+        <p className="side-note">A course you work through. Not a pasted answer.</p>
       </aside>
       <div className="main">
         <div className="top">
@@ -165,15 +174,19 @@ export function App() {
             New course
           </button>
         </div>
-        <main className="page">
+        <main className={view === "home" ? "page wide" : "page"}>
           {view === "home" ? (
             <>
               <h1 className="hero-title">
-                Your <em>course</em>, from one question.
+                Deep learning,
+                <br />
+                for <em>any subject.</em>
               </h1>
-              <p className="lede">Type what you want to learn. OnlyBrains writes the lessons, in order, at your level.</p>
+              <p className="lede">
+                Type a question or a whole topic. OnlyBrains builds the course, then makes you answer before it explains.
+              </p>
               <form
-                className="ask"
+                className="composer"
                 onSubmit={(e) => {
                   e.preventDefault();
                   generate();
@@ -185,34 +198,88 @@ export function App() {
                   placeholder="What do you want to learn?"
                   aria-label="What do you want to learn?"
                 />
-                <button className="solid" type="submit">
-                  Build course
-                </button>
-              </form>
-              <div className="subjects">
-                {SUBJECTS.map((s) => (
-                  <button key={s} className="chip" type="button" onClick={() => generate(s)}>
-                    {s}
-                  </button>
-                ))}
-              </div>
-              <div className="steps" style={{ marginTop: 48 }}>
-                {[
-                  ["1", "Name the subject", "Anything you can say in a sentence."],
-                  ["2", "Read the outline", "Modules, minutes, and where it is grounded."],
-                  ["3", "Answer before the explanation", "Then keep going, or add a specialist."],
-                ].map(([n, t, b]) => (
-                  <div className="step" key={n}>
-                    <span className="num">{n}</span>
-                    <div>
-                      <strong>{t}</strong>
-                      <p className="small muted" style={{ margin: "2px 0 0" }}>
-                        {b}
-                      </p>
-                    </div>
+                <div className="composer-bar">
+                  <div className="subjects">
+                    {SUBJECTS.map((s) => (
+                      <button key={s} className="chip" type="button" onClick={() => generate(s)}>
+                        {s}
+                      </button>
+                    ))}
                   </div>
-                ))}
-              </div>
+                  <button className="solid" type="submit">
+                    Build the course
+                  </button>
+                </div>
+              </form>
+
+              <section className="band">
+                <div className="band-head">
+                  <h2>Start a course</h2>
+                  <p>Same engine as the rest of OnlyBrains. Open one, or type your own above.</p>
+                </div>
+                <div className="catalog">
+                  {CATALOG.map((item) => {
+                    const sample = fallbackOutline(item.topic);
+                    const grounded = sample.modules.find((m) => m.grounded)?.grounded;
+                    return (
+                      <button key={item.topic} className="course-card" type="button" onClick={() => generate(item.topic)}>
+                        <p className="kicker">{sample.level} · {sample.hours}</p>
+                        <h3>{sample.title}</h3>
+                        <p className="small muted">{item.line}</p>
+                        <p className="small ground">{grounded ? `Grounded in ${grounded.program}` : "Built from your topic"}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+
+              <section className="band">
+                <div className="band-head">
+                  <h2>How a lesson goes deep</h2>
+                  <p>The answer comes last. That is the whole difference.</p>
+                </div>
+                <div className="trio">
+                  <article className="panel">
+                    <p className="kicker">01</p>
+                    <h3>The question</h3>
+                    <p className="small muted">One idea from the lesson, asked before any explanation.</p>
+                  </article>
+                  <article className="panel">
+                    <p className="kicker">02</p>
+                    <h3>Your answer</h3>
+                    <p className="small muted">You pick. A wrong guess is still the point. It shows the miss.</p>
+                  </article>
+                  <article className="panel">
+                    <p className="kicker">03</p>
+                    <h3>Then the source</h3>
+                    <p className="small muted">The explanation, and a proof card when the lesson is grounded in a real module.</p>
+                  </article>
+                </div>
+              </section>
+
+              <section className="band">
+                <div className="band-head">
+                  <h2>Still OnlyBrains</h2>
+                  <p>The course is the front door. The rest stays on the course.</p>
+                </div>
+                <div className="trio">
+                  <button className="panel linkish" type="button" onClick={() => setView("specialists")}>
+                    <p className="kicker">Specialists</p>
+                    <h3>Add a point of view</h3>
+                    <p className="small muted">A field, not a person. Drop it into the course, or take it off.</p>
+                  </button>
+                  <button className="panel linkish" type="button" onClick={() => setView("goals")}>
+                    <p className="kicker">Goals</p>
+                    <h3>Five dated steps</h3>
+                    <p className="small muted">Name what you are aiming at. Get a short plan, not a speech.</p>
+                  </button>
+                  <button className="panel linkish" type="button" onClick={() => setView("library")}>
+                    <p className="kicker">My courses</p>
+                    <h3>Saved on this browser</h3>
+                    <p className="small muted">Open one again. The outline, the proof card, and the lessons stay.</p>
+                  </button>
+                </div>
+              </section>
             </>
           ) : null}
 

@@ -106,6 +106,7 @@ a { color: inherit; }
 .chip.on { background: var(--soft); border-color: #c9d7ee; color: var(--ink); }
 
 .page { max-width: 880px; margin: 0 auto; padding: 28px 24px 80px; }
+.page.wide { max-width: 1040px; }
 .hero-title {
   font-family: var(--serif);
   font-weight: 500;
@@ -113,30 +114,59 @@ a { color: inherit; }
   line-height: 1.05;
   letter-spacing: -0.03em;
   text-align: center;
-  margin: 36px 0 8px;
+  margin: 28px 0 8px;
 }
 .hero-title em { font-style: italic; color: var(--blue); }
-.lede { text-align: center; color: var(--muted); margin: 0 auto 28px; max-width: 460px; }
+.lede { text-align: center; color: var(--muted); margin: 0 auto 28px; max-width: 520px; }
 
-.ask {
+.composer {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: 24px;
   box-shadow: var(--shadow);
-  padding: 8px 8px 8px 18px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
+  padding: 18px 18px 14px;
 }
-.ask input {
-  flex: 1;
+.composer input {
+  width: 100%;
   border: 0;
   outline: none;
-  height: 52px;
   background: transparent;
-  min-width: 0;
+  height: 52px;
+  font-size: 18px;
 }
-.subjects { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.composer-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+}
+.subjects { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.composer .subjects { justify-content: flex-start; }
+
+.band { margin-top: 56px; }
+.band-head { margin-bottom: 16px; }
+.band-head h2 {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.band-head p { margin: 6px 0 0; color: var(--muted); }
+.catalog, .trio { display: grid; gap: 12px; }
+.catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.course-card, .linkish {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+}
+.course-card h3, .linkish h3, .trio h3 { font-size: 20px; margin: 8px 0; letter-spacing: -0.03em; }
+.course-card p, .linkish p, .trio p { margin: 0; }
+.course-card:hover, .linkish:hover { border-color: #c5ceda; }
+.ground { margin-top: 14px; color: var(--blue); }
 
 .panel {
   background: var(--surface);
@@ -159,10 +189,7 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.03em; }
 .small { font-size: 14px; line-height: 1.5; }
 
 .modules { display: grid; gap: 10px; margin-top: 18px; }
-.module {
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
-}
+.module { border-top: 1px solid var(--line); padding-top: 14px; }
 .module ol { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
 
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -205,9 +232,7 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.03em; }
   border-radius: 18px;
   padding: 36px 28px;
   text-align: center;
-  background:
-    linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(135deg, #d7e4f8, #fff) border-box;
+  background: var(--surface);
 }
 .cert h2 { font-family: var(--serif); font-size: 40px; font-weight: 500; margin-top: 12px; }
 
@@ -221,7 +246,7 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.03em; }
 }
 textarea { min-height: 88px; resize: vertical; }
 
-.milestones { display: grid; gap: 0; margin-top: 8px; }
+.milestones { display: grid; gap: 0; margin-top: 8px; padding: 0; }
 .milestones li {
   list-style: none;
   display: grid;
@@ -249,7 +274,8 @@ textarea { min-height: 88px; resize: vertical; }
   .side-note, .brand span { display: none; }
   .top { padding: 12px 16px 0; }
   .page { padding: 16px 16px 72px; }
-  .grid { grid-template-columns: 1fr; }
-  .ask { padding-left: 14px; min-width: 0; }
-  .ask input { min-width: 0; }
+  .grid, .catalog, .trio { grid-template-columns: 1fr; }
+  .composer-bar { flex-direction: column; align-items: stretch; }
+  .composer .subjects { overflow-x: auto; flex-wrap: nowrap; }
+  .hero-title { font-size: 40px; }
 }
